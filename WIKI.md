@@ -19,6 +19,34 @@ This is **particularly useful when tasked with analyzing a large number of hosts
 
 In summary, XNP is a tool designed to simplify the life of a pentester. By automating the processing and analysis of Nmap output, XNP allows you to focus on the most crucial part of your job: interpreting the results and planning better strategies. }8·)
 
+## Data structure
+
+The structure and fields used were extracted from the DTD associated with the Nmap XML files found in the tool's official repository.
+
+- DTD: https://github.com/nmap/nmap/blob/master/docs/nmap.dtd
+
+The columns considered to date in the output of information from the different formats (CSV, XLSX and JSON) are:
+
+- Hostname.
+- IP.
+- State.
+- Port.
+- Protocol.
+- State Port.
+- Service Name.
+- Product.
+- Version.
+- Extrainfo.
+
+CSV output example:
+
+```
+Hostname;IP;State;Port;Protocol;State Port; Service Name; Product; Version; Extrainfo
+xtormin.local;10.10.1.9;up;445;tcp;open;microsoft-ds;Windows Server 2016 Standard 14393 microsoft-ds;;
+xtormin.local;10.10.1.9;up;1433;tcp;open;ms-sql-s;Microsoft SQL Server 2017;"14.00.1000.00; RTM";
+xtormin.local;10.10.1.9;up;3389;tcp;open;ms-wbt-server;Microsoft Terminal Services;;
+```
+
 # Install
 
 1. Clone this repository: 
@@ -128,13 +156,4 @@ python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data
 | **-M** | This flag indicates that the parsed data from all the XML files should be merged into a single dataset.                                                                                                                                                |
 | **-O** | The -O flag is used to specify the base name for the output files. In this case, "merged_nmap_scan_data" is the base name, so the output files will be named "merged_nmap_scan_data.csv", "merged_nmap_scan_data.xlsx", and "merged_nmap_scan_data.json".                                                                                                                                                                                                                                                       |
 
-# Output example
 
-You will get the following information:
-
-```
-Hostname;IP;State;Port;Protocol;State Port; Service Name; Product; Version; Extrainfo
-xtormin.local;10.10.1.9;up;445;tcp;open;microsoft-ds;Windows Server 2016 Standard 14393 microsoft-ds;;
-xtormin.local;10.10.1.9;up;1433;tcp;open;ms-sql-s;Microsoft SQL Server 2017;"14.00.1000.00; RTM";
-xtormin.local;10.10.1.9;up;3389;tcp;open;ms-wbt-server;Microsoft Terminal Services;;
-```
