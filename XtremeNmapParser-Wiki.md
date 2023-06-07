@@ -19,14 +19,122 @@ This is **particularly useful when tasked with analyzing a large number of hosts
 
 In summary, XNP is a tool designed to simplify the life of a pentester. By automating the processing and analysis of Nmap output, XNP allows you to focus on the most crucial part of your job: interpreting the results and planning better strategies. }8·)
 
-## Merge filtering rules
+# Install
 
-Filtering rules are applied to the DataFrame when merging data from multiple XML files. These rules are necessary to remove duplicates and to keep only the most relevant information. The rules are as follows:
+1. Clone this repository: 
+```
+git clone https://github.com/xtormin/XtremeNmapParser.git
+```
+2. Navigate to the XNP directory:
+```
+cd XtremeNmapParser
+```
+3. Install the necessary Python packages: 
+```
+python3 -m pip install -r setup/requirements.txt
+```
+or
+```
+sudo apt install python3-venv
+```
 
-1. A column named 'RelevantDuplicate' is added that counts the number of non-null values in the 'Service Name', 'Product', 'Version', and 'Extrainfo' columns for each row.
+```
+python3 -m venv venv
+source venv/bin/activate
+python3 -m pip install -r setup/requirements.txt
+```
 
-2. The DataFrame is sorted by 'IP', 'Port', 'State', and 'RelevantDuplicate' (in descending order so that larger counts come first).
+4. Run XNP.
 
-3. Duplicates are dropped based on the 'IP' and 'Port' columns, keeping only the first occurrence of each IP-Port pair.
 
-These filtering rules allow for the reduction of data redundancy and the retention of only the most useful and relevant information.
+# Usage
+
+Example of nmap scan:
+
+```
+nmap -T4 -Pn -open --script=default,version,vuln -A -p- -oA nmap/tcp-full-scripts 10.10.1.9
+```
+
+## Single XML file
+
+To convert the XML file, you can use the following command:
+
+```
+python3 xnp.py -f <nmap XML file> -o <list with output formats>
+python3 xnp.py -f nmap/tcp-full-scripts.xml -o csv,xlsx,json
+```
+
+![single_scan.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/single_scan.png)
+
+| Argument | Description                                                                                                                                                                                                  |
+|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **-f**   | The -f flag is used to specify the input file to the XNP script. In this case, nmap/tcp-full-scripts.xml is the Nmap XML file that you want to parse.                                                        |
+| **-o**   | The -o flag is used to specify the output format(s) for the parsed data. In this case, you are asking XNP to export the parsed data in both CSV (Comma-Separated Values), XLSX (Microsoft Excel) formats and JSON (JavaScript Object Notation). |
+
+## Multiple XML files
+
+### Each XML File to XLSX/CSV/JSON
+
+The following command will produce a CSV/XLSX file for each XML file in the specified folder. The CSV/XLSX will be saved in the same location as the original.
+
+To convert all XML files in a folder, you can use the following command:
+
+```
+python3 xnp.py -d <folder with nmap XML files> -o <list with output formats>
+python3 xnp.py -d nmap/ -o csv,xlsx,json
+```
+
+![multiple_scans.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_scans.png)
+
+
+| Argument | Description                                                                                                                                                                                                                                              | 
+|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **-d** | The -d flag is used to specify a directory that contains Nmap XML files that you want to parse. In this case, nmap/ is the directory being specified.                                                                                                    | 
+| **-o** | The -o flag is used to specify the output format(s) for the parsed data. In this case, it's asking for the data to be output in three different formats: CSV (Comma Separated Values), XLSX (Excel Spreadsheet), and JSON (JavaScript Object Notation).  |
+
+### Merging XML files
+
+The following command will produce a single XLSX/CSV file that contains the merged data from all of the XML files in the specified folder.
+
+To merge all nmap XML files and generate a file with the result, you can use the following command:
+
+1. Default output name "merged_nmap_scan_data":
+```
+python3 xnp.py -d <folder with nmap XML files> -o <list with output formats> -M
+python3 xnp.py -d nmap/ -o csv,xlsx,json -M
+```
+
+![multiple_merged_default.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_merged_default.png)
+
+| Argument | Description                                                                                                                                                                                                                                            | 
+|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **-d** | The -d flag is used to specify a directory that contains Nmap XML files that you want to parse. In this case, nmap/ is the directory being specified.                                                                                                  | 
+| **-o** | The -o flag is used to specify the output format(s) for the parsed data. In this case, it's asking for the data to be output in three different formats: CSV (Comma Separated Values), XLSX (Excel Spreadsheet), and JSON (JavaScript Object Notation). |
+| **-M** | This flag indicates that the parsed data from all the XML files should be merged into a single dataset.                                                                                                                                                |
+
+2. Other output name:
+```
+python3 xnp.py -d <folder with nmap XML files> -o <list with output formats> -M -O <output name>
+python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data
+```
+
+![multiple_merged_outputname.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_merged_outputname.png)
+
+
+| Argument | Description                                                                                                                                                                                                                                            | 
+|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **-d** | The -d flag is used to specify a directory that contains Nmap XML files that you want to parse. In this case, nmap/ is the directory being specified.                                                                                                  | 
+| **-o** | The -o flag is used to specify the output format(s) for the parsed data. In this case, it's asking for the data to be output in three different formats: CSV (Comma Separated Values), XLSX (Excel Spreadsheet), and JSON (JavaScript Object Notation). |
+| **-M** | This flag indicates that the parsed data from all the XML files should be merged into a single dataset.                                                                                                                                                |
+| **-O** | The -O flag is used to specify the base name for the output files. In this case, "merged_nmap_scan_data" is the base name, so the output files will be named "merged_nmap_scan_data.csv", "merged_nmap_scan_data.xlsx", and "merged_nmap_scan_data.json".                                                                                                                                                                                                                                                       |
+
+# Output example
+
+You will get the following information:
+
+```
+Hostname;IP;State;Port;Protocol;State Port; Service Name; Product; Version; Extrainfo
+xtormin.local;10.10.1.9;up;445;tcp;open;microsoft-ds;Windows Server 2016 Standard 14393 microsoft-ds;;
+xtormin.local;10.10.1.9;up;1433;tcp;open;ms-sql-s;Microsoft SQL Server 2017;"14.00.1000.00; RTM";
+xtormin.local;10.10.1.9;up;3389;tcp;open;ms-wbt-server;Microsoft Terminal Services;;
+```
