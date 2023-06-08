@@ -1,1 +1,2 @@
-Welcome to the XtremeNmapParser wiki!
+- **English Wiki:** https://github.com/xtormin/XtremeNmapParser/wiki/%5BEN%5D-Wiki
+- **Wiki en español:** https://github.com/xtormin/XtremeNmapParser/wiki/%5BES%5D-Wiki
