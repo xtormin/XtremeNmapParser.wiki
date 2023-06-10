@@ -101,6 +101,8 @@ python3 xnp.py -f nmap/tcp-full-scripts.xml -o csv,xlsx,json
 
 ## Multiple XML files
 
+To convert XML files from a folder recursively, meaning to search for all XML files within the folder structure, you can use the argument '-R'.
+
 ### Each XML File to XLSX/CSV/JSON
 
 The following command will produce a CSV/XLSX file for each XML file in the specified folder. The CSV/XLSX will be saved in the same location as the original.
@@ -119,6 +121,12 @@ python3 xnp.py -d nmap/ -o csv,xlsx,json
 |--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **-d** | The -d flag is used to specify a directory that contains Nmap XML files that you want to parse. In this case, nmap/ is the directory being specified.                                                                                                    | 
 | **-o** | The -o flag is used to specify the output format(s) for the parsed data. In this case, it's asking for the data to be output in three different formats: CSV (Comma Separated Values), XLSX (Excel Spreadsheet), and JSON (JavaScript Object Notation).  |
+
+Recursively:
+
+```
+python3 xnp.py -d nmap/ -o csv,xlsx,json -R
+```
 
 ### Merging XML files
 
@@ -156,4 +164,10 @@ python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data
 | **-M** | This flag indicates that the parsed data from all the XML files should be merged into a single dataset.                                                                                                                                                |
 | **-O** | The -O flag is used to specify the base name for the output files. In this case, "merged_nmap_scan_data" is the base name, so the output files will be named "merged_nmap_scan_data.csv", "merged_nmap_scan_data.xlsx", and "merged_nmap_scan_data.json".                                                                                                                                                                                                                                                       |
 
+
+Recursively:
+
+```
+python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data -R
+```
 
