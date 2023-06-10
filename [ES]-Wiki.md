@@ -101,6 +101,8 @@ python3 xnp.py -f nmap/tcp-full-scripts.xml -o csv,xlsx,json
 
 ## Múltiples ficheros XML
 
+Para convertir los ficheros XML de una carpeta de forma recursiva, es decir, buscando todos los ficheros XML dentro de la estructura de la carpeta que se desee, se puede utilizar el argumento "-R".
+
 ### Cada fichero XML a XLSX/CSV/JSON
 
 El siguiente comando sacará un archivo CSV/XLSX por cada archivo XML en la carpeta especificada. El CSV/XLSX se guardará en la misma ubicación que el original.
@@ -118,6 +120,12 @@ python3 xnp.py -d nmap/ -o csv,xlsx,json
 |--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **-d** | Se usa para especificar un directorio que contiene archivos XML de Nmap que quieres analizar. En este caso, nmap/ es el directorio que se especifica.                                                                                                  | 
 | **-o** | Se usa para especificar el formato de salida para los datos analizados. En este caso, los datos se exportan en tres formatos diferentes: CSV, XLSX y JSON. |
+
+Lo mismo, pero de forma recursiva:
+
+```
+python3 xnp.py -d nmap/ -o csv,xlsx,json -R
+```
 
 ### Fusión de ficheros XML
 
@@ -155,4 +163,8 @@ python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data
 | **-O** | Se usa para especificar el nombre base para los archivos de salida. En este caso, "merged_nmap_scan_data" es el nombre base, por lo que los archivos de salida se llamarán "merged_nmap_scan_data.csv", "merged_nmap_scan_data.xlsx" y "merged_nmap_scan_data.json". |
 
 
+Lo mismo, pero de forma recursiva:
 
+```
+python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data -R
+```
