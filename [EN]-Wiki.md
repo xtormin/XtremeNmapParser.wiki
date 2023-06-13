@@ -187,7 +187,7 @@ For example, here is an output example with the "Scripts" column that contains t
 python3 xnp.py -f nmap/tcp-full-scripts.xml -C Hostname IP State Port Protocol "State Port" "Service Name" Product Version Extrainfo Scripts
 ```
 
-![bonus_custom_header.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/bonus_custom_header.png)
+![bonus_custom_headers.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/bonus_custom_headers.png)
 
 ## Exporting Only Open Ports
 
