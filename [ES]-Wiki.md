@@ -169,6 +169,11 @@ Lo mismo, pero de forma recursiva:
 python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data -R
 ```
 
+Versión rápida:
+```
+python3 xnp.py -d nmap/ -M -R --open
+```
+
 # Bonus extra
 
 ## Columnas personalizadas
@@ -182,3 +187,13 @@ python3 xnp.py -f nmap/tcp-full-scripts.xml -C Hostname IP State Port Protocol "
 ```
 
 ![bonus_custom_header.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/bonus_custom_header.png)
+
+## Exportar solo puertos abiertos
+
+Para exportar únicamente los puertos abiertos del dataframe, se puede utilizar el argumento "--open".
+
+Por ejemplo:
+
+```
+python3 xnp.py -d nmap/ -C Hostname IP State Port Protocol "State Port" "Service Name" Product Version Extrainfo Scripts -M -O examples/merged_nmap_scan_data -R --open 
+```
