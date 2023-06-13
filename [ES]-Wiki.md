@@ -168,3 +168,17 @@ Lo mismo, pero de forma recursiva:
 ```
 python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data -R
 ```
+
+# Bonus extra
+
+## Columnas personalizadas
+
+Es posible seleccionar las columnas que se desean en la salida utilizando el argumento '-C' e indicando los campos que se desean.
+
+Por ejemplo, se muestra un ejemplo de salida con la columna "Scripts" que contiene la información del resultado de la salida de todos los scripts de nmap para cada puerto/servicio en cuestión:
+
+```
+python3 xnp.py -f nmap/tcp-full-scripts.xml -C Hostname IP State Port Protocol "State Port" "Service Name" Product Version Extrainfo Scripts
+```
+
+![bonus_custom_header.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/bonus_custom_header.png)
