@@ -37,6 +37,7 @@ The columns considered to date in the output of information from the different f
 - Product.
 - Version.
 - Extrainfo.
+- Scripts.
 
 CSV output example:
 
