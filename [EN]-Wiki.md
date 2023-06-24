@@ -89,16 +89,11 @@ nmap -T4 -Pn -open --script=default,version,vuln -A -p- -oA nmap/tcp-full-script
 To convert the XML file, you can use the following command:
 
 ```
-python3 xnp.py -f <nmap XML file> -o <list with output formats>
-python3 xnp.py -f nmap/tcp-full-scripts.xml -o csv,xlsx,json
+python3 xnp.py -f <nmap XML file> -oF <list with output formats>
+python3 xnp.py -f nmap/tcp-full-scripts.xml -oF csv,xlsx,json
 ```
 
 ![single_scan.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/single_scan.png)
-
-| Argument | Description                                                                                                                                                                                                  |
-|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **-f**   | The -f flag is used to specify the input file to the XNP script. In this case, nmap/tcp-full-scripts.xml is the Nmap XML file that you want to parse.                                                        |
-| **-o**   | The -o flag is used to specify the output format(s) for the parsed data. In this case, you are asking XNP to export the parsed data in both CSV (Comma-Separated Values), XLSX (Microsoft Excel) formats and JSON (JavaScript Object Notation). |
 
 ## Multiple XML files
 
@@ -111,22 +106,17 @@ The following command will produce a CSV/XLSX file for each XML file in the spec
 To convert all XML files in a folder, you can use the following command:
 
 ```
-python3 xnp.py -d <folder with nmap XML files> -o <list with output formats>
-python3 xnp.py -d nmap/ -o csv,xlsx,json
+python3 xnp.py -d <folder with nmap XML files> -oF <list with output formats>
+python3 xnp.py -d nmap/ -oF csv,xlsx,json
 ```
 
 ![multiple_scans.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_scans.png)
 
 
-| Argument | Description                                                                                                                                                                                                                                              | 
-|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **-d** | The -d flag is used to specify a directory that contains Nmap XML files that you want to parse. In this case, nmap/ is the directory being specified.                                                                                                    | 
-| **-o** | The -o flag is used to specify the output format(s) for the parsed data. In this case, it's asking for the data to be output in three different formats: CSV (Comma Separated Values), XLSX (Excel Spreadsheet), and JSON (JavaScript Object Notation).  |
-
 Recursively:
 
 ```
-python3 xnp.py -d nmap/ -o csv,xlsx,json -R
+python3 xnp.py -d nmap/ -oF csv,xlsx,json -R
 ```
 
 ### Merging XML files
@@ -137,34 +127,19 @@ To merge all nmap XML files and generate a file with the result, you can use the
 
 1. Default output name "merged_nmap_scan_data":
 ```
-python3 xnp.py -d <folder with nmap XML files> -o <list with output formats> -M
-python3 xnp.py -d nmap/ -o csv,xlsx,json -M
+python3 xnp.py -d <folder with nmap XML files> -oF <list with output formats> -M
+python3 xnp.py -d nmap/ -oF csv,xlsx,json -M
 ```
 
 ![multiple_merged_default.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_merged_default.png)
 
-| Argument | Description                                                                                                                                                                                                                                            | 
-|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **-d** | The -d flag is used to specify a directory that contains Nmap XML files that you want to parse. In this case, nmap/ is the directory being specified.                                                                                                  | 
-| **-o** | The -o flag is used to specify the output format(s) for the parsed data. In this case, it's asking for the data to be output in three different formats: CSV (Comma Separated Values), XLSX (Excel Spreadsheet), and JSON (JavaScript Object Notation). |
-| **-M** | This flag indicates that the parsed data from all the XML files should be merged into a single dataset.                                                                                                                                                |
-
 2. Other output name:
 ```
-python3 xnp.py -d <folder with nmap XML files> -o <list with output formats> -M -O <output name>
-python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data
+python3 xnp.py -d <folder with nmap XML files> -oF <list with output formats> -M -oN <output name>
+python3 xnp.py -d nmap/ -o csv,xlsx,json -M -oN merged_nmap_scan_data
 ```
 
 ![multiple_merged_outputname.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_merged_outputname.png)
-
-
-| Argument | Description                                                                                                                                                                                                                                            | 
-|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **-d** | The -d flag is used to specify a directory that contains Nmap XML files that you want to parse. In this case, nmap/ is the directory being specified.                                                                                                  | 
-| **-o** | The -o flag is used to specify the output format(s) for the parsed data. In this case, it's asking for the data to be output in three different formats: CSV (Comma Separated Values), XLSX (Excel Spreadsheet), and JSON (JavaScript Object Notation). |
-| **-M** | This flag indicates that the parsed data from all the XML files should be merged into a single dataset.                                                                                                                                                |
-| **-O** | The -O flag is used to specify the base name for the output files. In this case, "merged_nmap_scan_data" is the base name, so the output files will be named "merged_nmap_scan_data.csv", "merged_nmap_scan_data.xlsx", and "merged_nmap_scan_data.json".                                                                                                                                                                                                                                                       |
-
 
 Recursively:
 
@@ -199,3 +174,16 @@ For example:
 ```
 python3 xnp.py -d nmap/ -C Hostname IP State Port Protocol "State Port" "Service Name" Product Version Extrainfo Scripts -M -O examples/merged_nmap_scan_data -R --open 
 ```
+
+# Arguments description
+
+| Argument | Description                                                                                                                                                                                                  |
+|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **-f**   | This flag is used to specify the input file to the XNP script. In this case, nmap/tcp-full-scripts.xml is the Nmap XML file that you want to parse.                                                        |
+| **-d** | This flag is used to specify a directory that contains Nmap XML files that you want to parse. In this case, nmap/ is the directory being specified.                                                                                                    | 
+| **-oF**   | This flag is used to specify the output format(s) for the parsed data. In this case, you are asking XNP to export the parsed data in both CSV (Comma-Separated Values), XLSX (Microsoft Excel) formats and JSON (JavaScript Object Notation). |
+| **-M** | This flag indicates that the parsed data from all the XML files should be merged into a single dataset.                                                                                                                                                |
+| **-oN** | This flag is used to specify the base name for the output files. In this case, "merged_nmap_scan_data" is the base name, so the output files will be named "merged_nmap_scan_data.csv", "merged_nmap_scan_data.xlsx", and "merged_nmap_scan_data.json".                                                                                                                                                                                                                                                       |
+| **-R** | This flag indicates that all files in the directory and subdirectories within the folder will be included recursively.                                                                                                                                               |
+| **--open** | This flag indicates that only open ports will be included.                                                                                                                                            |
+| **-C** | This flag indicates the columns to include in the output files.                                                                                                                                               |
