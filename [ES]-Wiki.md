@@ -89,8 +89,8 @@ nmap -T4 -Pn -open --script=default,version,vuln -A -p- -oA nmap/tcp-full-script
 Para parsear la información, se puede utilizar el siguiente comando:
 
 ```
-python3 xnp.py -f <fichero XML> -o <lista de formatos de salida> 
-python3 xnp.py -f nmap/tcp-full-scripts.xml -o csv,xlsx,json
+python3 xnp.py -f <fichero XML> -oF <lista de formatos de salida> 
+python3 xnp.py -f nmap/tcp-full-scripts.xml -oF csv,xlsx,json
 ```
 
 ![single_scan.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/single_scan.png)
@@ -98,7 +98,7 @@ python3 xnp.py -f nmap/tcp-full-scripts.xml -o csv,xlsx,json
 | Argumento | Descripción                                                                                                                                                                                                  |
 |----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **-f**   | Se usa para especificar el archivo de entrada para el script XNP. En este caso, nmap/tcp-full-scripts.xml es el archivo XML de Nmap que quieres analizar.  |
-| **-o**   | Se usa para especificar el formato de salida para los datos analizados. En este caso, que exporte los datos analizados tanto en formatos CSV (Comma-Separated Values), XLSX (Microsoft Excel) formats and JSON (JavaScript Object Notation). |
+| **-oF**   | Se usa para especificar el formato de salida para los datos analizados. En este caso, que exporte los datos analizados tanto en formatos CSV (Comma-Separated Values), XLSX (Microsoft Excel) formats and JSON (JavaScript Object Notation). |
 
 ## Múltiples ficheros XML
 
@@ -111,8 +111,8 @@ El siguiente comando sacará un archivo CSV/XLSX por cada archivo XML en la carp
 Para convertir todos los archivos XML contenidos en una carpeta, puedes usar el siguiente comando:
 
 ```
-python3 xnp.py -d <carpeta con ficheros XML> -o <lista de formatos de salida>
-python3 xnp.py -d nmap/ -o csv,xlsx,json
+python3 xnp.py -d <carpeta con ficheros XML> -oF <lista de formatos de salida>
+python3 xnp.py -d nmap/ -oF csv,xlsx,json
 ```
 
 ![multiple_scans.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_scans.png)
@@ -120,12 +120,12 @@ python3 xnp.py -d nmap/ -o csv,xlsx,json
 | Argumento | Descripción                                                                                                                                                                                                                                            | 
 |--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **-d** | Se usa para especificar un directorio que contiene archivos XML de Nmap que quieres analizar. En este caso, nmap/ es el directorio que se especifica.                                                                                                  | 
-| **-o** | Se usa para especificar el formato de salida para los datos analizados. En este caso, los datos se exportan en tres formatos diferentes: CSV, XLSX y JSON. |
+| **-oF** | Se usa para especificar el formato de salida para los datos analizados. En este caso, los datos se exportan en tres formatos diferentes: CSV, XLSX y JSON. |
 
 Lo mismo, pero de forma recursiva:
 
 ```
-python3 xnp.py -d nmap/ -o csv,xlsx,json -R
+python3 xnp.py -d nmap/ -oF csv,xlsx,json -R
 ```
 
 ### Fusión de ficheros XML
@@ -136,8 +136,8 @@ Para fusionar todos los archivos XML de nmap y generar un archivo con el resulta
 
 1. Nombre por defecto "merged_nmap_scan_data":
 ```
-python3 xnp.py -d <carpeta con ficheros XML> -o <lista de formatos de salida> -M
-python3 xnp.py -d nmap/ -o csv,xlsx,json -M
+python3 xnp.py -d <carpeta con ficheros XML> -oF <lista de formatos de salida> -M
+python3 xnp.py -d nmap/ -oF csv,xlsx,json -M
 ```
 
 ![multiple_merged_default.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_merged_default.png)
@@ -145,13 +145,13 @@ python3 xnp.py -d nmap/ -o csv,xlsx,json -M
 | Argumento | Descripción                                                                                                                                                                                                                                            | 
 |--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **-d** | Se usa para especificar un directorio que contiene archivos XML de Nmap que quieres analizar. En este caso, nmap/ es el directorio que se especifica.                                                                                                  | 
-| **-o** | Se usa para especificar el formato de salida para los datos analizados. En este caso, los datos se exportan en tres formatos diferentes: CSV, XLSX y JSON. |
+| **-oF** | Se usa para especificar el formato de salida para los datos analizados. En este caso, los datos se exportan en tres formatos diferentes: CSV, XLSX y JSON. |
 | **-M** | Indica que los datos analizados de todos los archivos XML deben fusionarse en un solo conjunto de datos.                                                                                                                                                |
 
 2. Otro nombre de salida:
 ```
-python3 xnp.py -d <carpeta con ficheros XML> -o <lista de formatos de salida> -M -O <nombre del fichero/s de salida>
-python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data
+python3 xnp.py -d <carpeta con ficheros XML> -oF <lista de formatos de salida> -M -oN <nombre del fichero/s de salida>
+python3 xnp.py -d nmap/ -oF csv,xlsx,json -M -oN merged_nmap_scan_data
 ```
 
 ![multiple_merged_outputname.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_merged_outputname.png)
@@ -159,15 +159,15 @@ python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data
 | Argumento | Descripción                                                                                                                                                                                                                                            | 
 |--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **-d** | Se usa para especificar un directorio que contiene archivos XML de Nmap que quieres analizar. En este caso, nmap/ es el directorio que se especifica.                                                                                                  | 
-| **-o** | Se usa para especificar el formato de salida para los datos analizados. En este caso, los datos se exportan en tres formatos diferentes: CSV, XLSX y JSON. |
+| **-oF** | Se usa para especificar el formato de salida para los datos analizados. En este caso, los datos se exportan en tres formatos diferentes: CSV, XLSX y JSON. |
 | **-M** | Indica que los datos analizados de todos los archivos XML deben fusionarse en un solo conjunto de datos.                                                                                                                                                |
-| **-O** | Se usa para especificar el nombre base para los archivos de salida. En este caso, "merged_nmap_scan_data" es el nombre base, por lo que los archivos de salida se llamarán "merged_nmap_scan_data.csv", "merged_nmap_scan_data.xlsx" y "merged_nmap_scan_data.json". |
+| **-oN** | Se usa para especificar el nombre base para los archivos de salida. En este caso, "merged_nmap_scan_data" es el nombre base, por lo que los archivos de salida se llamarán "merged_nmap_scan_data.csv", "merged_nmap_scan_data.xlsx" y "merged_nmap_scan_data.json". |
 
 
 Lo mismo, pero de forma recursiva:
 
 ```
-python3 xnp.py -d nmap/ -o csv,xlsx,json -M -O merged_nmap_scan_data -R
+python3 xnp.py -d nmap/ -oF csv,xlsx,json -M -oN merged_nmap_scan_data -R
 ```
 
 Versión rápida:
@@ -196,5 +196,5 @@ Para exportar únicamente los puertos abiertos del dataframe, se puede utilizar 
 Por ejemplo:
 
 ```
-python3 xnp.py -d nmap/ -C Hostname IP State Port Protocol "State Port" "Service Name" Product Version Extrainfo Scripts -M -O examples/merged_nmap_scan_data -R --open 
+python3 xnp.py -d nmap/ -C Hostname IP State Port Protocol "State Port" "Service Name" Product Version Extrainfo Scripts -M -oN examples/merged_nmap_scan_data -R --open 
 ```
