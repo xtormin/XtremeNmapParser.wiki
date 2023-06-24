@@ -37,6 +37,7 @@ Las columnas incluidas actualmente en la salida de información de los diferente
 - Product.
 - Version.
 - Extrainfo.
+- Scripts.
 
 Ejemplo de salida en CSV:
 
