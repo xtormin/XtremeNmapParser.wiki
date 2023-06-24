@@ -95,11 +95,6 @@ python3 xnp.py -f nmap/tcp-full-scripts.xml -oF csv,xlsx,json
 
 ![single_scan.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/single_scan.png)
 
-| Argumento | Descripción                                                                                                                                                                                                  |
-|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **-f**   | Se usa para especificar el archivo de entrada para el script XNP. En este caso, nmap/tcp-full-scripts.xml es el archivo XML de Nmap que quieres analizar.  |
-| **-oF**   | Se usa para especificar el formato de salida para los datos analizados. En este caso, que exporte los datos analizados tanto en formatos CSV (Comma-Separated Values), XLSX (Microsoft Excel) formats and JSON (JavaScript Object Notation). |
-
 ## Múltiples ficheros XML
 
 Para convertir los ficheros XML de una carpeta de forma recursiva, es decir, buscando todos los ficheros XML dentro de la estructura de la carpeta que se desee, se puede utilizar el argumento "-R".
@@ -117,10 +112,6 @@ python3 xnp.py -d nmap/ -oF csv,xlsx,json
 
 ![multiple_scans.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_scans.png)
 
-| Argumento | Descripción                                                                                                                                                                                                                                            | 
-|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **-d** | Se usa para especificar un directorio que contiene archivos XML de Nmap que quieres analizar. En este caso, nmap/ es el directorio que se especifica.                                                                                                  | 
-| **-oF** | Se usa para especificar el formato de salida para los datos analizados. En este caso, los datos se exportan en tres formatos diferentes: CSV, XLSX y JSON. |
 
 Lo mismo, pero de forma recursiva:
 
@@ -142,12 +133,6 @@ python3 xnp.py -d nmap/ -oF csv,xlsx,json -M
 
 ![multiple_merged_default.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_merged_default.png)
 
-| Argumento | Descripción                                                                                                                                                                                                                                            | 
-|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **-d** | Se usa para especificar un directorio que contiene archivos XML de Nmap que quieres analizar. En este caso, nmap/ es el directorio que se especifica.                                                                                                  | 
-| **-oF** | Se usa para especificar el formato de salida para los datos analizados. En este caso, los datos se exportan en tres formatos diferentes: CSV, XLSX y JSON. |
-| **-M** | Indica que los datos analizados de todos los archivos XML deben fusionarse en un solo conjunto de datos.                                                                                                                                                |
-
 2. Otro nombre de salida:
 ```
 python3 xnp.py -d <carpeta con ficheros XML> -oF <lista de formatos de salida> -M -oN <nombre del fichero/s de salida>
@@ -155,14 +140,6 @@ python3 xnp.py -d nmap/ -oF csv,xlsx,json -M -oN merged_nmap_scan_data
 ```
 
 ![multiple_merged_outputname.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/multiple_merged_outputname.png)
-
-| Argumento | Descripción                                                                                                                                                                                                                                            | 
-|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **-d** | Se usa para especificar un directorio que contiene archivos XML de Nmap que quieres analizar. En este caso, nmap/ es el directorio que se especifica.                                                                                                  | 
-| **-oF** | Se usa para especificar el formato de salida para los datos analizados. En este caso, los datos se exportan en tres formatos diferentes: CSV, XLSX y JSON. |
-| **-M** | Indica que los datos analizados de todos los archivos XML deben fusionarse en un solo conjunto de datos.                                                                                                                                                |
-| **-oN** | Se usa para especificar el nombre base para los archivos de salida. En este caso, "merged_nmap_scan_data" es el nombre base, por lo que los archivos de salida se llamarán "merged_nmap_scan_data.csv", "merged_nmap_scan_data.xlsx" y "merged_nmap_scan_data.json". |
-
 
 Lo mismo, pero de forma recursiva:
 
@@ -198,3 +175,15 @@ Por ejemplo:
 ```
 python3 xnp.py -d nmap/ -C Hostname IP State Port Protocol "State Port" "Service Name" Product Version Extrainfo Scripts -M -oN examples/merged_nmap_scan_data -R --open 
 ```
+# Descripción de argumentos
+
+| Argumento | Descripción                                                                                                                                                                                                  |
+|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **-f**   | Se usa para especificar el archivo de entrada para el script XNP. En este caso, nmap/tcp-full-scripts.xml es el archivo XML de Nmap que quieres analizar.  |
+| **-d** | Se usa para especificar un directorio que contiene archivos XML de Nmap que quieres analizar. En este caso, nmap/ es el directorio que se especifica.                                                                                                  | 
+| **-oF**   | Se usa para especificar el formato de salida para los datos analizados. En este caso, que exporte los datos analizados tanto en formatos CSV (Comma-Separated Values), XLSX (Microsoft Excel) formats and JSON (JavaScript Object Notation). |
+| **-M** | Indica que los datos analizados de todos los archivos XML deben fusionarse en un solo conjunto de datos.                                                                                                                                                |
+| **-oN** | Se usa para especificar el nombre base para los archivos de salida. En este caso, "merged_nmap_scan_data" es el nombre base, por lo que los archivos de salida se llamarán "merged_nmap_scan_data.csv", "merged_nmap_scan_data.xlsx" y "merged_nmap_scan_data.json". |
+| **-R** | Este argumento indica que se incluirán todos los ficheros del directorio y subdirectorios dentro de la carpeta, de forma recursiva.                                                                                                                                               |
+| **-C** | Este argumento indica las columnas incluidas en los ficheros de salida.                                                                                                                                               |
+| **--open** | Este argumento indica que se solo se incluirán los puertos abiertos.                                                                                                                                                |
