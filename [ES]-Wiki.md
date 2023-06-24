@@ -147,9 +147,9 @@ Lo mismo, pero de forma recursiva:
 python3 xnp.py -d nmap/ -oF csv,xlsx,json -M -oN merged_nmap_scan_data -R
 ```
 
-Versión rápida:
+# Mi favorito
 ```
-python3 xnp.py -d nmap/ -M -R --open
+python3 xnp.py -d nmap/ -M -R --open -C all
 ```
 
 # Bonus extra
@@ -161,7 +161,7 @@ Es posible seleccionar las columnas que se desean en la salida utilizando el arg
 Por ejemplo, se muestra un ejemplo de salida con la columna "Scripts" que contiene la información del resultado de la salida de todos los scripts de nmap para cada puerto/servicio en cuestión:
 
 ```
-python3 xnp.py -f nmap/tcp-full-scripts.xml -C Hostname IP State Port Protocol "State Port" "Service Name" Product Version Extrainfo Scripts
+python3 xnp.py -f nmap/tcp-full-scripts.xml -C all
 ```
 
 ![bonus_custom_headers.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/bonus_custom_headers.png)
@@ -173,7 +173,7 @@ Para exportar únicamente los puertos abiertos del dataframe, se puede utilizar 
 Por ejemplo:
 
 ```
-python3 xnp.py -d nmap/ -C Hostname IP State Port Protocol "State Port" "Service Name" Product Version Extrainfo Scripts -M -oN examples/merged_nmap_scan_data -R --open 
+python3 xnp.py -f nmap/tcp-full-scripts.xml -C all --open 
 ```
 # Descripción de argumentos
 
@@ -185,5 +185,5 @@ python3 xnp.py -d nmap/ -C Hostname IP State Port Protocol "State Port" "Service
 | **-M** | Indica que los datos analizados de todos los archivos XML deben fusionarse en un solo conjunto de datos.                                                                                                                                                |
 | **-oN** | Se usa para especificar el nombre base para los archivos de salida. En este caso, "merged_nmap_scan_data" es el nombre base, por lo que los archivos de salida se llamarán "merged_nmap_scan_data.csv", "merged_nmap_scan_data.xlsx" y "merged_nmap_scan_data.json". |
 | **-R** | Este argumento indica que se incluirán todos los ficheros del directorio y subdirectorios dentro de la carpeta, de forma recursiva.                                                                                                                                               |
-| **-C** | Este argumento indica las columnas incluidas en los ficheros de salida.                                                                                                                                               |
+| **-C** | Este argumento indica las columnas incluidas en los ficheros de salida. (default, all)                                                                                                                                              |
 | **--open** | Este argumento indica que se solo se incluirán los puertos abiertos.                                                                                                                                                |
