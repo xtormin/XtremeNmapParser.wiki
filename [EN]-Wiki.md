@@ -152,8 +152,8 @@ Quick version:
 python3 xnp.py -d nmap/ -M -R --open
 ```
 
-# Bonus Extra
-## Custom Columns
+## Bonus Extra
+### Custom Columns
 
 It is possible to select the desired columns in the output using the '-C' argument and specifying the desired fields.
 
@@ -165,7 +165,7 @@ python3 xnp.py -f nmap/tcp-full-scripts.xml -C Hostname IP State Port Protocol "
 
 ![bonus_custom_headers.png](https://github.com/xtormin/XtremeNmapParser/blob/main/resources/images/bonus_custom_headers.png)
 
-## Exporting Only Open Ports
+### Exporting Only Open Ports
 
 To export only the open ports from the dataframe, you can use the "--open" argument.
 
